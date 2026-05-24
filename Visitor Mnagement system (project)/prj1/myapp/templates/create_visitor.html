@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Visitor Entry Portal</title>
+
+    <!-- Bootstrap -->
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Google Font -->
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    background:#0b1120;
+    min-height:100vh;
+    font-family:'Poppins',sans-serif;
+    position:relative;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* Animated Background */
+
+.bg1,
+.bg2{
+
+    position:absolute;
+    border-radius:50%;
+    filter:blur(140px);
+    opacity:0.4;
+    z-index:-1;
+}
+
+.bg1{
+
+    width:400px;
+    height:400px;
+    background:#00d9ff;
+    top:-120px;
+    left:-120px;
+    animation:move1 8s infinite alternate;
+}
+
+.bg2{
+
+    width:450px;
+    height:450px;
+    background:#7c3aed;
+    bottom:-140px;
+    right:-120px;
+    animation:move2 8s infinite alternate;
+}
+
+@keyframes move1{
+
+    from{
+        transform:translateY(0px);
+    }
+
+    to{
+        transform:translateY(50px);
+    }
+}
+
+@keyframes move2{
+
+    from{
+        transform:translateX(0px);
+    }
+
+    to{
+        transform:translateX(-50px);
+    }
+}
+
+/* Main */
+
+.main-container{
+
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:40px 20px;
+}
+
+/* Glass Card */
+
+.form-card{
+
+    width:100%;
+
+    max-width:1200px;
+
+    background:rgba(255,255,255,0.06);
+
+    border:1px solid rgba(255,255,255,0.08);
+
+    backdrop-filter:blur(20px);
+
+    border-radius:30px;
+
+    overflow:hidden;
+
+    display:grid;
+
+    grid-template-columns:420px 1fr;
+
+    box-shadow:0 15px 50px rgba(0,0,0,0.5);
+
+    animation:fadeUp 1s ease;
+}
+
+/* Animation */
+
+@keyframes fadeUp{
+
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0px);
+    }
+}
+
+/* Left Panel */
+
+.left-panel{
+
+    background:linear-gradient(180deg,#06b6d4,#2563eb);
+
+    padding:60px 40px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    position:relative;
+}
+
+.left-panel::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:250px;
+    height:250px;
+
+    background:rgba(255,255,255,0.08);
+
+    border-radius:50%;
+
+    top:-80px;
+    right:-80px;
+}
+
+.icon-box{
+
+    width:100px;
+    height:100px;
+
+    background:rgba(255,255,255,0.2);
+
+    border-radius:25px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    margin-bottom:30px;
+
+    font-size:45px;
+}
+
+.left-panel h1{
+
+    font-size:42px;
+
+    font-weight:700;
+
+    margin-bottom:20px;
+
+    line-height:1.2;
+}
+
+.left-panel p{
+
+    color:#dbeafe;
+
+    line-height:1.9;
+
+    font-size:15px;
+}
+
+/* Right Panel */
+
+.right-panel{
+
+    padding:50px;
+}
+
+/* Top Heading */
+
+.top-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:35px;
+
+    flex-wrap:wrap;
+
+    gap:15px;
+}
+
+.form-title{
+
+    font-size:34px;
+
+    font-weight:700;
+}
+
+.form-subtitle{
+
+    color:#94a3b8;
+
+    margin-top:6px;
+}
+
+/* Badge */
+
+.live-badge{
+
+    background:rgba(34,197,94,0.15);
+
+    color:#4ade80;
+
+    padding:10px 18px;
+
+    border-radius:50px;
+
+    font-size:14px;
+
+    border:1px solid rgba(74,222,128,0.3);
+}
+
+/* Form */
+
+.form-label{
+
+    margin-bottom:10px;
+
+    font-weight:500;
+
+    color:#e2e8f0;
+}
+
+.form-control{
+
+    background:rgba(255,255,255,0.05) !important;
+
+    border:1px solid rgba(255,255,255,0.08);
+
+    border-radius:16px;
+
+    padding:15px;
+
+    color:white !important;
+
+    transition:0.3s;
+}
+
+.form-control:focus{
+
+    border-color:#38bdf8;
+
+    box-shadow:0 0 15px rgba(56,189,248,0.3);
+
+    background:rgba(255,255,255,0.08);
+}
+
+.form-control::placeholder{
+
+    color:#94a3b8;
+}
+
+textarea.form-control{
+
+    resize:none;
+}
+
+/* Upload */
+
+.upload-box{
+
+    border:2px dashed rgba(255,255,255,0.15);
+
+    border-radius:20px;
+
+    padding:35px;
+
+    text-align:center;
+
+    transition:0.3s;
+
+    background:rgba(255,255,255,0.03);
+}
+
+.upload-box:hover{
+
+    border-color:#38bdf8;
+
+    background:rgba(255,255,255,0.05);
+}
+
+.upload-icon{
+
+    font-size:50px;
+
+    color:#38bdf8;
+}
+
+/* Button */
+
+.submit-btn{
+
+    width:100%;
+
+    border:none;
+
+    padding:16px;
+
+    border-radius:16px;
+
+    font-size:18px;
+
+    font-weight:600;
+
+    background:linear-gradient(45deg,#06b6d4,#2563eb);
+
+    color:white;
+
+    transition:0.4s;
+
+    margin-top:10px;
+}
+
+.submit-btn:hover{
+
+    transform:translateY(-3px);
+
+    box-shadow:0 10px 25px rgba(37,99,235,0.4);
+}
+
+/* Visitor List Button */
+
+.visitor-btn{
+
+    border-radius:50px;
+
+    padding:10px 20px;
+
+    font-weight:600;
+}
+
+/* Responsive */
+
+@media(max-width:991px){
+
+    .form-card{
+
+        grid-template-columns:1fr;
+    }
+
+    .left-panel{
+
+        text-align:center;
+
+        align-items:center;
+    }
+
+    .right-panel{
+
+        padding:35px 25px;
+    }
+
+    .top-header{
+
+        flex-direction:column;
+
+        align-items:flex-start;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- Background -->
+
+<div class="bg1"></div>
+
+<div class="bg2"></div>
+
+<!-- Main -->
+
+<div class="main-container">
+
+    <div class="form-card">
+
+        <!-- LEFT PANEL -->
+
+        <div class="left-panel">
+
+            <div class="icon-box">
+
+                <i class="bi bi-building-check"></i>
+
+            </div>
+
+            <h1>
+                Smart Visitor Management System
+            </h1>
+
+            <p>
+                Manage visitor entries professionally with a secure digital registration system.
+                Track visitor details, maintain records, and improve office security with a modern dashboard.
+            </p>
+
+        </div>
+
+        <!-- RIGHT PANEL -->
+
+        <div class="right-panel">
+
+            <!-- Header -->
+
+            <div class="top-header">
+
+                <div>
+
+                    <h2 class="form-title">
+                        Visitor Entry Form
+                    </h2>
+
+                    <p class="form-subtitle">
+                        Fill all visitor details carefully before submission.
+                    </p>
+
+                </div>
+
+                <!-- Right Actions -->
+
+                <div class="d-flex gap-3 align-items-center">
+
+                    <div class="live-badge">
+
+                        <i class="bi bi-shield-check"></i>
+
+                        Secure Entry
+
+                    </div>
+
+                    <a href="/visitors/"
+                       class="btn btn-outline-light visitor-btn">
+
+                        <i class="bi bi-people-fill"></i>
+
+                        Visitor List
+
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- FORM -->
+
+            <form method="POST"
+                  enctype="multipart/form-data">
+
+                {% csrf_token %}
+
+                <div class="row">
+
+                    <!-- Name -->
+
+                    <div class="col-md-6 mb-4">
+
+                        <label class="form-label">
+                            Full Name
+                        </label>
+
+                        <input type="text"
+                               name="name"
+                               class="form-control"
+                               placeholder="Enter full name"
+                               required>
+
+                    </div>
+
+                    <!-- Age -->
+
+                    <div class="col-md-6 mb-4">
+
+                        <label class="form-label">
+                            Age
+                        </label>
+
+                        <input type="number"
+                               name="age"
+                               class="form-control"
+                               placeholder="Enter age">
+
+                    </div>
+
+                    <!-- Email -->
+
+                    <div class="col-md-6 mb-4">
+
+                        <label class="form-label">
+                            Email Address
+                        </label>
+
+                        <input type="email"
+                               name="email"
+                               class="form-control"
+                               placeholder="Enter email address">
+
+                    </div>
+
+                    <!-- Phone -->
+
+                    <div class="col-md-6 mb-4">
+
+                        <label class="form-label">
+                            Phone Number
+                        </label>
+
+                        <input type="text"
+                               name="phone"
+                               class="form-control"
+                               placeholder="Enter phone number">
+
+                    </div>
+
+                    <!-- Purpose -->
+
+                    <div class="col-md-6 mb-4">
+
+                        <label class="form-label">
+                            Purpose of Visit
+                        </label>
+
+                        <input type="text"
+                               name="purpose"
+                               class="form-control"
+                               placeholder="Meeting / Interview">
+
+                    </div>
+
+                    <!-- Address -->
+
+                    <div class="col-12 mb-4">
+
+                        <label class="form-label">
+                            Address
+                        </label>
+
+                        <textarea name="address"
+                                  class="form-control"
+                                  rows="4"
+                                  placeholder="Enter complete address"></textarea>
+
+                    </div>
+
+                    <!-- Upload -->
+
+                    <div class="col-12 mb-4">
+
+                        <label class="form-label">
+                            Upload Visitor Photo
+                        </label>
+
+                        <div class="upload-box">
+
+                            <i class="bi bi-cloud-arrow-up upload-icon"></i>
+
+                            <h5 class="mt-3">
+                                Upload Visitor Image
+                            </h5>
+
+                            <p class="text-secondary mb-3">
+                                PNG, JPG or JPEG files only
+                            </p>
+
+                            <input type="file"
+                                   name="visitorphoto"
+                                   class="form-control">
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Button -->
+
+                <button type="submit"
+                        class="submit-btn">
+
+                    <i class="bi bi-check-circle-fill"></i>
+
+                    Submit Visitor Entry
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>
